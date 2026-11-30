@@ -914,6 +914,38 @@
         "responseType": null,
         "summary": "POST /v1/holonic-memory/holons/{holonId}/documents"
       },
+      "ListDocuments": {
+        "verb": "GET",
+        "route": "holons/{holonId}/documents",
+        "routeParams": [
+          {
+            "name": "holonId",
+            "type": "string"
+          }
+        ],
+        "queryParams": [],
+        "requestType": null,
+        "responseType": null,
+        "summary": "GET /v1/holonic-memory/holons/{holonId}/documents"
+      },
+      "DeleteDocument": {
+        "verb": "DELETE",
+        "route": "holons/{holonId}/documents/{documentName}",
+        "routeParams": [
+          {
+            "name": "holonId",
+            "type": "string"
+          },
+          {
+            "name": "documentName",
+            "type": "string"
+          }
+        ],
+        "queryParams": [],
+        "requestType": null,
+        "responseType": null,
+        "summary": "DELETE /v1/holonic-memory/holons/{holonId}/documents/{documentName}"
+      },
       "RecordMemory": {
         "verb": "POST",
         "route": "holons/{holonId}/memory",

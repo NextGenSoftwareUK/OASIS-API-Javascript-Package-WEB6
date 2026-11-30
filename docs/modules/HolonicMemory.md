@@ -17,6 +17,8 @@ URL; everything else becomes the query string (GET/DELETE) or JSON body
 | `getEarthHolon` | GET | `v1/holonic-memory/earth` | – | – | – |
 | `getOrCreateHolon` | POST | `v1/holonic-memory/holons` | – | `level`, `name`, `parentHolonId` | remaining args |
 | `ingestDocuments` | POST | `v1/holonic-memory/holons/{holonId}/documents` | `holonId` | – | remaining args |
+| `listDocuments` | GET | `v1/holonic-memory/holons/{holonId}/documents` | `holonId` | – | – |
+| `deleteDocument` | DELETE | `v1/holonic-memory/holons/{holonId}/documents/{documentName}` | `holonId`, `documentName` | – | – |
 | `propagate` | POST | `v1/holonic-memory/holons/{childHolonId}/propagate` | `childHolonId` | – | remaining args |
 | `propagateUp` | POST | `v1/holonic-memory/holons/{childHolonId}/propagate-up` | `childHolonId` | – | remaining args |
 | `recordMemory` | POST | `v1/holonic-memory/holons/{holonId}/memory` | `holonId` | – | remaining args |

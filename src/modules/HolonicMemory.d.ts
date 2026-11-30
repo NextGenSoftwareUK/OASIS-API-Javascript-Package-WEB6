@@ -13,6 +13,12 @@ export declare class HolonicMemoryModule {
   /** POST v1/holonic-memory/holons/{holonId}/documents */
   ingestDocuments(args?: Record<string, any>, requestOptions?: { idempotencyKey?: string }): Promise<OASISResponse>;
 
+  /** GET v1/holonic-memory/holons/{holonId}/documents */
+  listDocuments(args?: Record<string, any>, requestOptions?: { idempotencyKey?: string }): Promise<OASISResponse>;
+
+  /** DELETE v1/holonic-memory/holons/{holonId}/documents/{documentName} */
+  deleteDocument(args?: Record<string, any>, requestOptions?: { idempotencyKey?: string }): Promise<OASISResponse>;
+
   /** POST v1/holonic-memory/holons/{childHolonId}/propagate */
   propagate(args?: Record<string, any>, requestOptions?: { idempotencyKey?: string }): Promise<OASISResponse>;
 
