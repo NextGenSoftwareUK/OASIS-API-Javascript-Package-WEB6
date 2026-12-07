@@ -1776,5 +1776,34 @@
         "summary": "GET /v1/schedules/{id}/runs"
       }
     }
+  },
+  "OrchestratorAdaptersController.cs": {
+    "route_prefix": "v1/orchestrators",
+    "ops": {
+      "GetAdapters": {
+        "verb": "GET",
+        "route": "",
+        "routeParams": [],
+        "queryParams": [],
+        "requestType": null,
+        "responseType": {
+          "wrapper": "OASISResult",
+          "inner": "List<AdapterSummary>"
+        },
+        "summary": "Lists the orchestrator adapters owned by the signed-in avatar (id, name, protocol)."
+      },
+      "Invoke": {
+        "verb": "POST",
+        "route": "invoke",
+        "routeParams": [],
+        "queryParams": [],
+        "requestType": "OrchestratorInvokeRequest",
+        "responseType": {
+          "wrapper": "OASISResult",
+          "inner": "object"
+        },
+        "summary": "Invokes one of the avatar's adapters. Body: { adapterId, input, parameters? }."
+      }
+    }
   }
 }

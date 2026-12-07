@@ -46,6 +46,7 @@ const { WebSocketSessionModule } = require('./WebSocketSession');
 const { AgentModule } = require('./Agent');
 const { ChannelsModule } = require('./Channels');
 const { SchedulesModule } = require('./Schedules');
+const { OrchestratorAdaptersModule } = require('./OrchestratorAdapters');
 
 /**
  * Attaches every generated module to the client under its lowerCamel controller
@@ -97,6 +98,7 @@ function attachGeneratedModules(client, http) {
   client.agent = client.agent || new AgentModule(http);
   client.channels = client.channels || new ChannelsModule(http);
   client.schedules = client.schedules || new SchedulesModule(http);
+  client.orchestratorAdapters = client.orchestratorAdapters || new OrchestratorAdaptersModule(http);
   return client;
 }
 

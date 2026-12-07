@@ -4,7 +4,7 @@ Generated from `src/modules/*.js` by `scripts/generate-docs.js`. Regenerate
 after running `node scripts/generate-modules.js` against an updated
 `endpoints.json` so the docs never drift from the actual code.
 
-- [Module Reference](#module-reference) (45 modules, 125 operations)
+- [Module Reference](#module-reference) (46 modules, 129 operations)
 
 ## Module Reference
 
@@ -33,7 +33,7 @@ after running `node scripts/generate-modules.js` against an updated
 | [`web6.guardrails`](modules/Guardrails.md) | `v1/guardrails` | 1 |
 | [`web6.health`](modules/Health.md) | `v1` | 1 |
 | [`web6.holonicBraid`](modules/HolonicBraid.md) | `v1/holonic-braid` | 2 |
-| [`web6.holonicMemory`](modules/HolonicMemory.md) | `v1/holonic-memory` | 9 |
+| [`web6.holonicMemory`](modules/HolonicMemory.md) | `v1/holonic-memory` | 11 |
 | [`web6.images`](modules/Images.md) | `v1/images` | 1 |
 | [`web6.keys`](modules/Keys.md) | `v1/keys` | 3 |
 | [`web6.mLNet`](modules/MLNet.md) | `v1/ml` | 4 |
@@ -43,6 +43,7 @@ after running `node scripts/generate-modules.js` against an updated
 | [`web6.openAICompat`](modules/OpenAICompat.md) | `v1` | 1 |
 | [`web6.orchestrate`](modules/Orchestrate.md) | `v1/orchestrate` | 3 |
 | [`web6.orchestrator`](modules/Orchestrator.md) | `v1/orchestrate` | 3 |
+| [`web6.orchestratorAdapters`](modules/OrchestratorAdapters.md) | `v1/orchestrators` | 2 |
 | [`web6.prompt`](modules/Prompt.md) | `v1/prompts` | 1 |
 | [`web6.providers`](modules/Providers.md) | `v1/providers` | 1 |
 | [`web6.reasoningNetwork`](modules/ReasoningNetwork.md) | `v1/reasoning-network` | 6 |

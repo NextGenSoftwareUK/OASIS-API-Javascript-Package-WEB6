@@ -15,6 +15,8 @@ class HolonicMemoryModule {
   constructor(http) {
     this._http = http;
 
+    // DELETE v1/holonic-memory/holons/{holonId}/documents/{documentName}
+    this.deleteDocument = makeOperation(http, "v1/holonic-memory", "DELETE", "holons/{holonId}/documents/{documentName}");
     // GET v1/holonic-memory/earth
     this.getEarthHolon = makeOperation(http, "v1/holonic-memory", "GET", "earth");
     // POST v1/holonic-memory/holons (query: level, name, parentHolonId)
@@ -23,8 +25,6 @@ class HolonicMemoryModule {
     this.ingestDocuments = makeOperation(http, "v1/holonic-memory", "POST", "holons/{holonId}/documents");
     // GET v1/holonic-memory/holons/{holonId}/documents
     this.listDocuments = makeOperation(http, "v1/holonic-memory", "GET", "holons/{holonId}/documents");
-    // DELETE v1/holonic-memory/holons/{holonId}/documents/{documentName}
-    this.deleteDocument = makeOperation(http, "v1/holonic-memory", "DELETE", "holons/{holonId}/documents/{documentName}");
     // POST v1/holonic-memory/holons/{childHolonId}/propagate
     this.propagate = makeOperation(http, "v1/holonic-memory", "POST", "holons/{childHolonId}/propagate");
     // POST v1/holonic-memory/holons/{childHolonId}/propagate-up
