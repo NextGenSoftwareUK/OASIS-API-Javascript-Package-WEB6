@@ -33,6 +33,7 @@ import type { ModerationModule } from './src/modules/Moderation';
 import type { OpenAICompatModule } from './src/modules/OpenAICompat';
 import type { OrchestrateModule } from './src/modules/Orchestrate';
 import type { OrchestratorModule } from './src/modules/Orchestrator';
+import type { OrchestratorAdaptersModule } from './src/modules/OrchestratorAdapters';
 import type { PromptModule } from './src/modules/Prompt';
 import type { ProvidersModule } from './src/modules/Providers';
 import type { ReasoningNetworkModule } from './src/modules/ReasoningNetwork';
@@ -111,6 +112,7 @@ export declare class Web6Client {
   readonly openAICompat: OpenAICompatModule;
   readonly orchestrate: OrchestrateModule;
   readonly orchestrator: OrchestratorModule;
+  readonly orchestratorAdapters: OrchestratorAdaptersModule;
   readonly prompt: PromptModule;
   readonly providers: ProvidersModule;
   readonly reasoningNetwork: ReasoningNetworkModule;

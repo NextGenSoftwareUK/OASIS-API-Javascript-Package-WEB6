@@ -4,6 +4,9 @@ import type { OASISResponse } from '../core/types';
 export declare class HolonicMemoryModule {
   constructor(http: unknown);
 
+  /** DELETE v1/holonic-memory/holons/{holonId}/documents/{documentName} */
+  deleteDocument(args?: Record<string, any>, requestOptions?: { idempotencyKey?: string }): Promise<OASISResponse>;
+
   /** GET v1/holonic-memory/earth */
   getEarthHolon(args?: Record<string, any>, requestOptions?: { idempotencyKey?: string }): Promise<OASISResponse>;
 
@@ -15,9 +18,6 @@ export declare class HolonicMemoryModule {
 
   /** GET v1/holonic-memory/holons/{holonId}/documents */
   listDocuments(args?: Record<string, any>, requestOptions?: { idempotencyKey?: string }): Promise<OASISResponse>;
-
-  /** DELETE v1/holonic-memory/holons/{holonId}/documents/{documentName} */
-  deleteDocument(args?: Record<string, any>, requestOptions?: { idempotencyKey?: string }): Promise<OASISResponse>;
 
   /** POST v1/holonic-memory/holons/{childHolonId}/propagate */
   propagate(args?: Record<string, any>, requestOptions?: { idempotencyKey?: string }): Promise<OASISResponse>;

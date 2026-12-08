@@ -162,7 +162,7 @@ console.log(result);
 
 Every controller on the OASIS WEB 6 WebAPI is reachable as a lowerCamel
 property on the client (`web6.completion`, `web6.images`,
-`web6.holonicMemory`, `web6.holonicBraid`, `web6.orchestrator`,
+`web6.holonicMemory`, `web6.holonicBraid`, `web6.orchestrator`, `web6.orchestratorAdapters`,
 `web6.reasoningNetwork`). Every generated method takes a single args object:
 
 - Any key matching a `{token}` in the route template is consumed and
@@ -272,12 +272,11 @@ const graph = await web6.holonicBraid.getGraph({ taskType: 'research' });
 await web6.holonicBraid.saveGraph({ taskType: 'research', nodes: graph.result.nodes });
 ```
 
-### Orchestrator (`web6.orchestrator`)
+### Orchestrator adapters (`web6.orchestratorAdapters`)
 
 ```js
-await web6.orchestrator.registerAdapter({ protocol: 'MCP', endpoint: 'https://my-agent.example.com' });
-const adapters = await web6.orchestrator.getAdapters();
-await web6.orchestrator.invoke({ adapterId, payload: { task: 'lookup-weather' } });
+const adapters = await web6.orchestratorAdapters.getAdapters(); // the adapters you own
+await web6.orchestratorAdapters.invoke({ adapterId, input: 'lookup the weather in London' });
 ```
 
 ### Reasoning Network (`web6.reasoningNetwork`)
@@ -355,7 +354,8 @@ await web6.a2a.cancelTask({ id: task.result.id });
 | `web6.holonicBraid` | `v1/holonic-braid` | 2 |
 | `web6.holonicMemory` | `v1/holonic-memory` | 7 (incl. propagateUp, searchMemory) |
 | `web6.images` | `v1/images` | 1 |
-| `web6.orchestrator` | `v1/orchestrators` | 3 |
+| `web6.orchestrator` | `v1/orchestrate` | 3 (crewAI, autoGen, langGraph) |
+| `web6.orchestratorAdapters` | `v1/orchestrators` | 2 (getAdapters, invoke) |
 | `web6.reasoningNetwork` | `v1/reasoning-network` | 4 |
 | `web6.auth` | `v1/auth` | 4 (DID + Verifiable Credentials) |
 | `web6.externalMemory` | `v1/memory/external` | 4 (providers, search, add, delete) |

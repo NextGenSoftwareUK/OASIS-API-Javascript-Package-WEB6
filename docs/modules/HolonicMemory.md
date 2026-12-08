@@ -2,7 +2,7 @@
 
 Source controller: [`HolonicMemoryController.cs`](https://github.com/NextGenSoftwareUK/OASIS/blob/main/WEB6/NextGenSoftware.OASIS.Web6.WebAPI/Controllers/HolonicMemoryController.cs)
 Route prefix: `v1/holonic-memory`
-9 operation(s).
+11 operation(s).
 
 All methods are generated 1:1 from the controller's real `[Http*]` routes (see
 [Conventions](../README.md#calling-any-endpoint)). They take a single args
@@ -14,11 +14,11 @@ URL; everything else becomes the query string (GET/DELETE) or JSON body
 
 | Method | HTTP | Route | Route params | Query params | Body |
 | --- | --- | --- | --- | --- | --- |
+| `deleteDocument` | DELETE | `v1/holonic-memory/holons/{holonId}/documents/{documentName}` | `holonId`, `documentName` | – | – |
 | `getEarthHolon` | GET | `v1/holonic-memory/earth` | – | – | – |
 | `getOrCreateHolon` | POST | `v1/holonic-memory/holons` | – | `level`, `name`, `parentHolonId` | remaining args |
 | `ingestDocuments` | POST | `v1/holonic-memory/holons/{holonId}/documents` | `holonId` | – | remaining args |
 | `listDocuments` | GET | `v1/holonic-memory/holons/{holonId}/documents` | `holonId` | – | – |
-| `deleteDocument` | DELETE | `v1/holonic-memory/holons/{holonId}/documents/{documentName}` | `holonId`, `documentName` | – | – |
 | `propagate` | POST | `v1/holonic-memory/holons/{childHolonId}/propagate` | `childHolonId` | – | remaining args |
 | `propagateUp` | POST | `v1/holonic-memory/holons/{childHolonId}/propagate-up` | `childHolonId` | – | remaining args |
 | `recordMemory` | POST | `v1/holonic-memory/holons/{holonId}/memory` | `holonId` | – | remaining args |
@@ -32,7 +32,10 @@ URL; everything else becomes the query string (GET/DELETE) or JSON body
 const web6 = new Web6Client({ baseUrl: '...' });
 web6.setToken(jwtToken); // reuse a WEB4 JWT
 
-const { isError, message, result } = await web6.holonicMemory.getEarthHolon({});
+const { isError, message, result } = await web6.holonicMemory.deleteDocument({
+    holonId: '<holonId>',
+    documentName: '<documentName>'
+  });
 if (isError) throw new Error(message);
 console.log(result);
 ```
