@@ -17,6 +17,8 @@ URL; everything else becomes the query string (GET/DELETE) or JSON body
 | `getGraph` | GET | `v1/holonic-braid/graph/{taskType}` | `taskType` | – | – |
 | `saveGraph` | POST | `v1/holonic-braid/graph/{taskType}` | `taskType` | – | remaining args |
 
+`getGraph` inspects an existing graph without incrementing its reuse counter. When no graph exists, the WEB6 API returns HTTP 404 and the SDK returns an error response.
+
 ## Example
 
 ```js
