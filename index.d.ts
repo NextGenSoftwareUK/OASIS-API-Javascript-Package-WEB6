@@ -47,7 +47,7 @@ import type { UsageModule } from './src/modules/Usage';
 import type { VideoModule } from './src/modules/Video';
 import type { WebSocketSessionModule } from './src/modules/WebSocketSession';
 
-export type { OASISResponse, OASISSession };
+export type { OASISResponse, OASISSession, BraidGraphIdentity, CompletionRequest, CompletionResult } from './src/core/types';
 
 export interface Web6ClientOptions {
   baseUrl?: string;

@@ -9,6 +9,21 @@ export interface OASISResponse<T = any> {
   idempotencyKey?: string;
 }
 
+export interface BraidGraphIdentity {
+  graphId: string;
+  version: number;
+  taskType: string;
+}
+
+export interface CompletionRequest extends Record<string, any> {
+  requiredBraidGraph?: BraidGraphIdentity;
+  RequiredBraidGraph?: BraidGraphIdentity;
+}
+
+export interface CompletionResult extends Record<string, any> {
+  appliedBraidGraph?: BraidGraphIdentity;
+}
+
 export interface OASISSession {
   avatarId: string;
   username: string;
