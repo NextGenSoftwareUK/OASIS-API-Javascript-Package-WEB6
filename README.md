@@ -303,13 +303,13 @@ const answer = await web6.fahrn.solve({
 const estimate = await web6.fahrn.budgetEstimate({ taskType: 'architecture', mode: 'parallel', agentCount: 3 });
 ```
 
-### DID / Verifiable Credentials (`web6.auth`) — v2.0
+### DID / Verifiable Credentials (`web6.did`) — v2.0
 
 ```js
-const did = await web6.auth.createDid({ avatarId });
-const resolved = await web6.auth.resolveDid({ did: 'did:key:z6Mk...' });
-const vc = await web6.auth.issueVc({ subjectDid: did.result.id, claims: { role: 'developer', karma: 1200 } });
-const { result: { valid } } = await web6.auth.verifyVc({ credential: vc.result, issuerAvatarId: avatarId });
+const did = await web6.did.createDid({ avatarId });
+const resolved = await web6.did.resolveDid({ did: 'did:key:z6Mk...' });
+const vc = await web6.did.issueVc({ subjectDid: did.result.id, claims: { role: 'developer', karma: 1200 } });
+const { result: { valid } } = await web6.did.verifyVc({ credential: vc.result, issuerAvatarId: avatarId });
 ```
 
 ### External Memory (`web6.externalMemory`) — v2.0
@@ -320,12 +320,12 @@ const memories = await web6.externalMemory.search({ query: 'user preferences', t
 await web6.externalMemory.add({ provider: 'mem0', content: 'User prefers concise answers', avatarId });
 ```
 
-### ML.NET (`web6.ml`) — v2.0
+### ML.NET (`web6.mLNet`) — v2.0
 
 ```js
-const { result: { taskType } } = await web6.ml.classifyTask({ text: 'Solve this integral: ∫x² dx' });
-const { result: { sentiment } } = await web6.ml.analyseSentiment({ text: 'This is amazing!' });
-const models = await web6.ml.listModels();
+const { result: { taskType } } = await web6.mLNet.classifyTask({ text: 'Solve this integral: ∫x² dx' });
+const { result: { sentiment } } = await web6.mLNet.analyseSentiment({ text: 'This is amazing!' });
+const models = await web6.mLNet.listModels();
 ```
 
 ### Telemetry & Usage (`web6.telemetry`, `web6.usage`) — v2.0
@@ -333,20 +333,20 @@ const models = await web6.ml.listModels();
 ```js
 const events = await web6.telemetry.history({ limit: 20 });
 const usage = await web6.usage.getUsage();          // current month USD spend + token count
-const health = await web6.providers.status();       // live latency per AI provider
+const health = await web6.providers.list();       // live latency per AI provider
 ```
 
-### A2A Protocol (`web6.a2a`) — v2.0
+### A2A Protocol (`web6.a2A`) — v2.0
 
 ```js
-const task = await web6.a2a.sendTask({ message: { parts: [{ text: 'Analyse this dataset' }] } });
-const status = await web6.a2a.getTask({ id: task.result.id });
-await web6.a2a.cancelTask({ id: task.result.id });
+const task = await web6.a2A.sendTask({ message: { parts: [{ text: 'Analyse this dataset' }] } });
+const status = await web6.a2A.getTask({ id: task.result.id });
+await web6.a2A.cancelTask({ id: task.result.id });
 ```
 
 ## Module reference
 
-14 modules, 40 operations in total. Full per-method tables live in
+Full per-method tables live in
 [`docs/`](./docs/README.md).
 
 | Client property | Route prefix | Operations |
