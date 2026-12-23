@@ -78,20 +78,24 @@ function extractReturnType(taskGeneric) {
 
 function parseController(filePath) {
   const src = fs.readFileSync(filePath, 'utf8');
-  const classMatch = src.match(/public class (\w+)Controller\s*:/);
-  if (!classMatch) return null;
-  const controllerName = classMatch[1];
-  const routeAttrMatch = src
-    .slice(0, classMatch.index)
-    .match(/\[Route\("([^"]*)"\)\]\s*(?:\[\w+\]\s*)*$/);
-  const literalRoute = routeAttrMatch ? routeAttrMatch[1] : 'api/[controller]';
-  // ASP.NET's [controller] token substitutes the PascalCase class name; the
-  // existing SDKs document that as camelCase (single-word names like "Nft"
-  // collapse to the same thing as lowercase, so this matches both styles).
-  const camelControllerName = controllerName.charAt(0).toLowerCase() + controllerName.slice(1);
-  const routePrefix = literalRoute.includes('[controller]')
-    ? literalRoute.replace('[controller]', camelControllerName)
-    : literalRoute;
+  // A file can hold several controllers, each with its own route prefix.
+  const classes = [...src.matchAll(/public class (\w+)Controller\s*:/g)].map((match) => {
+    const name = match[1];
+    const attribute = src.slice(0, match.index).match(/\[Route\("([^"]*)"\)\]\s*(?:\[[^\]]*\]\s*)*$/);
+    // ASP.NET's [controller] token substitutes the PascalCase class name; the
+    // existing SDKs document that as camelCase.
+    const prefix = (attribute ? attribute[1] : 'api/[controller]')
+      .replace('[controller]', name.charAt(0).toLowerCase() + name.slice(1));
+    return { name, prefix, line: src.slice(0, match.index).split('\n').length - 1 };
+  });
+  if (!classes.length) return null;
+  const controllerName = classes[0].name;
+  // The module keeps one prefix: the one every other controller in the file sits under. Their operations carry the rest.
+  const base = classes.map((c) => c.prefix).find((p) => classes.every((c) => c.prefix === p || c.prefix.startsWith(p + '/')));
+  if (base === undefined) throw new Error(`${filePath}: its controllers share no route prefix.`);
+  const routePrefix = base;
+  const prefixAt = (line) => classes.reduce((found, c) => (c.line <= line ? c.prefix : found), classes[0].prefix);
+  let currentLine = 0;
 
   const lines = src.split('\n');
   let verb = null;
@@ -107,6 +111,7 @@ function parseController(filePath) {
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+    currentLine = i;
 
     if (/^\s*\/\/[^/]/.test(line) || /^\s*\/\/$/.test(line)) continue; // skip commented-out code
 
@@ -177,7 +182,8 @@ function parseController(filePath) {
     else if (pendingProduces200) taskGeneric = pendingProduces200;
     else taskGeneric = 'object';
     const params = parseParams(paramsStr);
-    route = route || '';
+    const within = prefixAt(currentLine).slice(base.length).replace(/^\//, '');
+    route = [within, route || ''].filter(Boolean).join('/');
     const routeTokens = [...route.matchAll(/\{(\w+)(?::\w+)?\}/g)].map((m) => m[1]);
 
     const routeParams = [];

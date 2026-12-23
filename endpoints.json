@@ -64,7 +64,7 @@
       },
       "Find": {
         "verb": "GET",
-        "route": "",
+        "route": "network/agents",
         "routeParams": [],
         "queryParams": [],
         "requestType": null,
@@ -178,7 +178,7 @@
       },
       "GetCard": {
         "verb": "GET",
-        "route": "{agentId}",
+        "route": "network/agents/{agentId}",
         "routeParams": [
           {
             "name": "agentId",
@@ -684,7 +684,7 @@
           "wrapper": null,
           "inner": "BudgetEstimateResponse"
         },
-        "summary": "Dry-run budget estimate \u00e2\u20ac\u201d returns projected token count and cost for a dispatch using the model pricing table, without making any actual agent calls. GET https://api.web6.oasisomniverse.one/v1/fahrn/budget-estimate"
+        "summary": "Dry-run budget estimate â€” returns projected token count and cost for a dispatch using the model pricing table, without making any actual agent calls. GET https://api.web6.oasisomniverse.one/v1/fahrn/budget-estimate"
       },
       "Solve": {
         "verb": "POST",
@@ -696,7 +696,7 @@
           "wrapper": null,
           "inner": "FahrnSolveResponse"
         },
-        "summary": "FAHRN hero endpoint \u00e2\u20ac\u201d full pipeline in one call: auto-classify task type, inject avatar context (Web4+Web5), look up Holonic BRAID graph, dispatch to the reasoning network, return the answer with full reasoning trace and telemetry. POST https://api.web6.oasisomniverse.one/v1/fahrn/solve"
+        "summary": "FAHRN hero endpoint â€” full pipeline in one call: auto-classify task type, inject avatar context (Web4+Web5), look up Holonic BRAID graph, dispatch to the reasoning network, return the answer with full reasoning trace and telemetry. POST https://api.web6.oasisomniverse.one/v1/fahrn/solve"
       }
     }
   },
@@ -825,7 +825,7 @@
           "wrapper": null,
           "inner": "HolonicMemoryHolonDto"
         },
-        "summary": "Returns the root Earth holon at the top of the fractal Holonic BRAID memory hierarchy (Session \u00e2\u2020\u2019 Agent \u00e2\u2020\u2019 User \u00e2\u2020\u2019 Group \u00e2\u2020\u2019 ... \u00e2\u2020\u2019 Earth)."
+        "summary": "Returns the root Earth holon at the top of the fractal Holonic BRAID memory hierarchy (Session â†’ Agent â†’ User â†’ Group â†’ ... â†’ Earth)."
       },
       "GetOrCreateHolon": {
         "verb": "POST",
@@ -898,7 +898,7 @@
           "wrapper": null,
           "inner": "int"
         },
-        "summary": "Multi-hop upward propagation \u00e2\u20ac\u201d propagates permitted memory items up the fractal hierarchy for up to N hops. Pass levels=2147483647 to propagate all the way to Earth."
+        "summary": "Multi-hop upward propagation â€” propagates permitted memory items up the fractal hierarchy for up to N hops. Pass levels=2147483647 to propagate all the way to Earth."
       },
       "IngestDocuments": {
         "verb": "POST",
@@ -994,7 +994,7 @@
           "wrapper": null,
           "inner": "List<MemorySearchResult>"
         },
-        "summary": "Semantic search across all memory items in a holon \u00e2\u20ac\u201d returns the top-K items most similar to the query string using cosine similarity over stored embedding vectors."
+        "summary": "Semantic search across all memory items in a holon â€” returns the top-K items most similar to the query string using cosine similarity over stored embedding vectors."
       },
       "SetMembraneRule": {
         "verb": "PUT",
@@ -1240,7 +1240,7 @@
           "wrapper": null,
           "inner": "CompletionResponse"
         },
-        "summary": "Dispatches a CrewAI task list through WEB6 AI routing \u00e2\u20ac\u201d no CrewAI SDK required. Process: sequential (default) or hierarchical. POST https://api.web6.oasisomniverse.one/v1/orchestrate/crewai"
+        "summary": "Dispatches a CrewAI task list through WEB6 AI routing â€” no CrewAI SDK required. Process: sequential (default) or hierarchical. POST https://api.web6.oasisomniverse.one/v1/orchestrate/crewai"
       },
       "Autogen": {
         "verb": "POST",
@@ -1252,7 +1252,7 @@
           "wrapper": null,
           "inner": "CompletionResponse"
         },
-        "summary": "Initiates a Microsoft AutoGen multi-agent conversation through WEB6 \u00e2\u20ac\u201d no AutoGen SDK required. POST https://api.web6.oasisomniverse.one/v1/orchestrate/autogen"
+        "summary": "Initiates a Microsoft AutoGen multi-agent conversation through WEB6 â€” no AutoGen SDK required. POST https://api.web6.oasisomniverse.one/v1/orchestrate/autogen"
       },
       "Langgraph": {
         "verb": "POST",
@@ -1264,7 +1264,7 @@
           "wrapper": null,
           "inner": "CompletionResponse"
         },
-        "summary": "Executes a LangGraph node via WEB6 and returns the updated graph state \u00e2\u20ac\u201d no LangGraph SDK required. POST https://api.web6.oasisomniverse.one/v1/orchestrate/langgraph"
+        "summary": "Executes a LangGraph node via WEB6 and returns the updated graph state â€” no LangGraph SDK required. POST https://api.web6.oasisomniverse.one/v1/orchestrate/langgraph"
       }
     }
   },
@@ -1281,7 +1281,7 @@
           "wrapper": null,
           "inner": "CompletionResponse"
         },
-        "summary": "Dispatches a CrewAI task list through WEB6 AI routing \u00e2\u20ac\u201d no CrewAI SDK required. Process: sequential (default) or hierarchical. POST https://api.web6.oasisomniverse.one/v1/orchestrate/crewai"
+        "summary": "Dispatches a CrewAI task list through WEB6 AI routing â€” no CrewAI SDK required. Process: sequential (default) or hierarchical. POST https://api.web6.oasisomniverse.one/v1/orchestrate/crewai"
       },
       "AutoGen": {
         "verb": "POST",
@@ -1293,7 +1293,7 @@
           "wrapper": null,
           "inner": "CompletionResponse"
         },
-        "summary": "Initiates a Microsoft AutoGen multi-agent conversation through WEB6 \u00e2\u20ac\u201d no AutoGen SDK required. POST https://api.web6.oasisomniverse.one/v1/orchestrate/autogen"
+        "summary": "Initiates a Microsoft AutoGen multi-agent conversation through WEB6 â€” no AutoGen SDK required. POST https://api.web6.oasisomniverse.one/v1/orchestrate/autogen"
       },
       "LangGraph": {
         "verb": "POST",
@@ -1305,7 +1305,7 @@
           "wrapper": null,
           "inner": "CompletionResponse"
         },
-        "summary": "Executes a LangGraph node via WEB6 and returns the updated graph state \u00e2\u20ac\u201d no LangGraph SDK required. POST https://api.web6.oasisomniverse.one/v1/orchestrate/langgraph"
+        "summary": "Executes a LangGraph node via WEB6 and returns the updated graph state â€” no LangGraph SDK required. POST https://api.web6.oasisomniverse.one/v1/orchestrate/langgraph"
       }
     }
   },
@@ -1496,7 +1496,7 @@
           "wrapper": null,
           "inner": "List<TelemetryEvent>"
         },
-        "summary": "Returns the last N telemetry events (default 50, max 500) \u00e2\u20ac\u201d per-request provider, model, latency, token count, cost, FAHRN mode, BRAID graph reuse, avatar context injection, cache hits and loop detection. GET https://api.web6.oasisomniverse.one/v1/telemetry/history"
+        "summary": "Returns the last N telemetry events (default 50, max 500) â€” per-request provider, model, latency, token count, cost, FAHRN mode, BRAID graph reuse, avatar context injection, cache hits and loop detection. GET https://api.web6.oasisomniverse.one/v1/telemetry/history"
       },
       "Stream": {
         "verb": "GET",
@@ -1596,7 +1596,7 @@
     "ops": {
       "ListBindings": {
         "verb": "GET",
-        "route": "webhooks/bindings",
+        "route": "bindings",
         "routeParams": [],
         "queryParams": [],
         "requestType": null,
@@ -1605,7 +1605,7 @@
       },
       "DeleteBinding": {
         "verb": "DELETE",
-        "route": "webhooks/bindings/{bindingId}",
+        "route": "bindings/{bindingId}",
         "routeParams": [
           {
             "name": "bindingId",
@@ -1619,7 +1619,7 @@
       },
       "SetMemory": {
         "verb": "PUT",
-        "route": "webhooks/bindings/{bindingId}/memory",
+        "route": "bindings/{bindingId}/memory",
         "routeParams": [
           {
             "name": "bindingId",
@@ -1633,7 +1633,7 @@
       },
       "CreateLinkCode": {
         "verb": "POST",
-        "route": "webhooks/link-codes",
+        "route": "link-codes",
         "routeParams": [],
         "queryParams": [],
         "requestType": null,

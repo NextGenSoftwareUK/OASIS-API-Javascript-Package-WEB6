@@ -15,16 +15,16 @@ class ChannelsModule {
   constructor(http) {
     this._http = http;
 
-    // POST v1/channels/webhooks/link-codes
-    this.createLinkCode = makeOperation(http, "v1/channels", "POST", "webhooks/link-codes");
-    // DELETE v1/channels/webhooks/bindings/{bindingId}
-    this.deleteBinding = makeOperation(http, "v1/channels", "DELETE", "webhooks/bindings/{bindingId}");
-    // GET v1/channels/webhooks/bindings
-    this.listBindings = makeOperation(http, "v1/channels", "GET", "webhooks/bindings");
+    // POST v1/channels/link-codes
+    this.createLinkCode = makeOperation(http, "v1/channels", "POST", "link-codes");
+    // DELETE v1/channels/bindings/{bindingId}
+    this.deleteBinding = makeOperation(http, "v1/channels", "DELETE", "bindings/{bindingId}");
+    // GET v1/channels/bindings
+    this.listBindings = makeOperation(http, "v1/channels", "GET", "bindings");
     // GET v1/channels/webhooks/{channel}
     this.receive = makeOperation(http, "v1/channels", "GET", "webhooks/{channel}");
-    // PUT v1/channels/webhooks/bindings/{bindingId}/memory
-    this.setMemory = makeOperation(http, "v1/channels", "PUT", "webhooks/bindings/{bindingId}/memory");
+    // PUT v1/channels/bindings/{bindingId}/memory
+    this.setMemory = makeOperation(http, "v1/channels", "PUT", "bindings/{bindingId}/memory");
     // POST v1/channels/webhooks/{channel}
     this.webhooksByChannel = makeOperation(http, "v1/channels", "POST", "webhooks/{channel}");
   }
