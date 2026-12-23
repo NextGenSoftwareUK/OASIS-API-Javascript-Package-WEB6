@@ -18,6 +18,37 @@ const newOperationId = () => globalThis.crypto?.randomUUID
   ? globalThis.crypto.randomUUID()
   : `sdk-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
 
+/**
+ * The events of a text/event-stream reply as they arrive: parsed JSON where the data is JSON, else the text.
+ * Leaving the loop early closes the connection.
+ */
+async function* serverSentEvents(body) {
+  const reader = body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      buffer += done ? '\n\n' : decoder.decode(value, { stream: true });
+      let end;
+      while ((end = buffer.search(/\r?\n\r?\n/)) >= 0) {
+        const block = buffer.slice(0, end);
+        buffer = buffer.slice(end).replace(/^\r?\n\r?\n/, '');
+        const data = block.split(/\r?\n/).filter((line) => line.startsWith('data:'))
+          .map((line) => line.slice(5).replace(/^ /, '')).join('\n');
+        if (!data) continue;
+        if (data === '[DONE]') return;
+        let event = data;
+        try { event = JSON.parse(data); } catch { /* plain text */ }
+        yield event;
+      }
+      if (done) return;
+    }
+  } finally {
+    await reader.cancel().catch(() => {});
+  }
+}
+
 function buildQueryString(query) {
   const entries = Object.entries(query || {}).filter(([, v]) => v !== undefined && v !== null);
   if (!entries.length) return '';
@@ -121,11 +152,19 @@ class HttpClient {
 
     let res;
     let text;
+    let streaming = false;
     try {
       try {
         res = await (this._customFetch ? this._customFetch(url, init) : globalThis.fetch(url, init));
       } catch (err) {
         return { isError: true, message: `Network error calling ${url}: ${reason(err)}`, exception: err, idempotencyKey: headers['Idempotency-Key'] };
+      }
+
+      // A stream has no end to wait for: hand it to the caller, who can still cancel it with the signal.
+      if (res.ok && res.body && /text\/event-stream/i.test(res.headers?.get?.('content-type') || '')) {
+        streaming = true;
+        return { isError: false, message: null, result: serverSentEvents(res.body), statusCode: res.status,
+          idempotencyKey: headers['Idempotency-Key'] };
       }
 
       try {
@@ -138,7 +177,7 @@ class HttpClient {
       }
     } finally {
       if (timer) clearTimeout(timer);
-      signal?.removeEventListener('abort', cancel);
+      if (!streaming) signal?.removeEventListener('abort', cancel);
     }
     let json;
     let unreadable = false;
