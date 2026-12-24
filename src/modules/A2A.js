@@ -19,10 +19,10 @@ class A2AModule {
     this.cancelTask = makeOperation(http, "a2a", "POST", "tasks/{id}/cancel");
     // POST a2a/network/tasks
     this.delegateTask = makeOperation(http, "a2a", "POST", "network/tasks");
-    // GET a2a/
-    this.find = makeOperation(http, "a2a", "GET", "");
-    // GET a2a/{agentId}
-    this.getCard = makeOperation(http, "a2a", "GET", "{agentId}");
+    // GET a2a/network/agents
+    this.find = makeOperation(http, "a2a", "GET", "network/agents");
+    // GET a2a/network/agents/{agentId}
+    this.getCard = makeOperation(http, "a2a", "GET", "network/agents/{agentId}");
     // GET a2a/network/tasks/{id}
     this.getNetworkTask = makeOperation(http, "a2a", "GET", "network/tasks/{id}");
     // GET a2a/tasks/{id}

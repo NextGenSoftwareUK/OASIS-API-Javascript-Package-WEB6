@@ -25,6 +25,9 @@ class Web6Client {
     this.http = new HttpClient({ baseUrl, tokenStore: this.tokenStore, fetchImpl });
 
     attachGeneratedModules(this, this.http);
+
+    // The name the documentation and sandbox pages use.
+    this.fahrn = this.fahrnSolve;
   }
 
   setBaseUrl(baseUrl) {
