@@ -19,7 +19,7 @@
   - [License](#license)
 
 Isomorphic (Node 18+ and browser) JavaScript/TypeScript client for the
-**WEB 6 OASIS AI Layer API v2.0** — 14 modules, 40 operations.
+**WEB 6 OASIS AI Layer API v2.0** — 46 modules, 129 operations.
 
 **v2.0 adds:** FAHRN hero `/solve` endpoint (full pipeline in one call), embeddings,
 DID/Verifiable Credentials, external memory providers (Mem0, Zep, Letta, LangMem,
@@ -351,21 +351,52 @@ Full per-method tables live in
 
 | Client property | Route prefix | Operations |
 | --- | --- | --- |
-| `web6.completion` | `v1` | 3 (complete, openServModels, embed) |
-| `web6.fahrn` | `v1/fahrn` | 2 (solve, budgetEstimate) |
+| `web6.a2A` | `a2a` | 16 |
+| `web6.admin` | `v1/admin/config` | 11 |
+| `web6.asyncApi` | `` | 2 |
+| `web6.batch` | `v1/batch` | 2 |
+| `web6.classification` | `v1` | 1 |
+| `web6.code` | `v1/code` | 1 |
+| `web6.completion` | `v1` | 5 |
+| `web6.context` | `v1/context` | 1 |
+| `web6.did` | `v1/auth` | 4 |
+| `web6.discovery` | `` | 2 |
+| `web6.documents` | `v1/documents` | 1 |
+| `web6.embedding` | `v1` | 1 |
+| `web6.estimate` | `v1/estimate` | 1 |
+| `web6.externalMemory` | `v1/memory/external` | 4 |
+| `web6.extraction` | `v1` | 1 |
+| `web6.fahrnSolve` | `v1/fahrn` | 2 |
+| `web6.finetuning` | `v1/fine-tuning` | 2 |
+| `web6.graphRAG` | `v1/graphrag` | 1 |
+| `web6.guardrails` | `v1/guardrails` | 1 |
+| `web6.health` | `v1` | 1 |
 | `web6.holonicBraid` | `v1/holonic-braid` | 2 |
-| `web6.holonicMemory` | `v1/holonic-memory` | 7 (incl. propagateUp, searchMemory) |
+| `web6.holonicMemory` | `v1/holonic-memory` | 11 |
 | `web6.images` | `v1/images` | 1 |
-| `web6.orchestrator` | `v1/orchestrate` | 3 (crewAI, autoGen, langGraph) |
-| `web6.orchestratorAdapters` | `v1/orchestrators` | 2 (getAdapters, invoke) |
-| `web6.reasoningNetwork` | `v1/reasoning-network` | 4 |
-| `web6.auth` | `v1/auth` | 4 (DID + Verifiable Credentials) |
-| `web6.externalMemory` | `v1/memory/external` | 4 (providers, search, add, delete) |
-| `web6.ml` | `v1/ml` | 4 (models, classifyTask, sentiment, train) |
-| `web6.telemetry` | `v1/telemetry` | 1 (history) |
-| `web6.usage` | `v1/usage` | 1 (getUsage) |
-| `web6.providers` | `v1/providers` | 1 (status) |
-| `web6.a2a` | `a2a` | 3 (sendTask, getTask, cancelTask) |
+| `web6.keys` | `v1/keys` | 3 |
+| `web6.mLNet` | `v1/ml` | 4 |
+| `web6.memory` | `v1/memory` | 2 |
+| `web6.models` | `v1` | 2 |
+| `web6.moderation` | `v1` | 1 |
+| `web6.openAICompat` | `v1` | 1 |
+| `web6.orchestrate` | `v1/orchestrate` | 3 |
+| `web6.orchestrator` | `v1/orchestrate` | 3 |
+| `web6.prompt` | `v1/prompts` | 1 |
+| `web6.providers` | `v1/providers` | 1 |
+| `web6.reasoningNetwork` | `v1/reasoning-network` | 6 |
+| `web6.rerank` | `v1` | 1 |
+| `web6.search` | `v1` | 1 |
+| `web6.speech` | `v1/audio` | 2 |
+| `web6.telemetry` | `v1/telemetry` | 2 |
+| `web6.translation` | `v1` | 1 |
+| `web6.usage` | `v1/usage` | 1 |
+| `web6.video` | `v1/video` | 1 |
+| `web6.webSocketSession` | `v1` | 1 |
+| `web6.agent` | `v1/agent` | 2 |
+| `web6.channels` | `v1/channels` | 6 |
+| `web6.schedules` | `v1/schedules` | 8 |
+| `web6.orchestratorAdapters` | `v1/orchestrators` | 2 |
 
 See [`docs/README.md`](./docs/README.md) for the full generated reference,
 or [`docs/modules/`](./docs/modules) for per-module method tables with
